@@ -13,7 +13,7 @@ const S = {
   en: { hi: 'Have an account?', in: 'Log in', up: 'Create account', em: 'Email', pw: 'Password (6+ characters)', out: 'Log out', as: 'Signed in as', one: 'One-click order', oneS: 'Sends the order with your saved details. Cash on delivery.', hist: 'Your orders', none: 'No orders yet', note: 'We save your name, phone and address to make the next order faster.', err: 'Could not log in. Check your email and password.', err2: 'Could not create the account. Check the email and use 6+ characters.', st: { new: 'New', confirmed: 'Confirmed', shipped: 'Shipped', delivered: 'Delivered', cancelled: 'Cancelled' }, sent: 'Order received. We will call you to confirm.', need: 'Place one normal order first so your details are saved.', x: 'Could not send the order, please try again', fp: 'Forgot password?', fpNeed: 'Enter your email first.', fpSent: 'We sent a password reset link to your email. Check your inbox or spam folder.', fpErr: 'Could not send the link. Check the email address.', del: 'Delete account', delQ: 'Your email and saved details will be deleted permanently. This cannot be undone. Order records stay with the store for accounting.', delYes: 'Yes, delete', cancel: 'Cancel', delDone: 'Your account was deleted.', delOpen: ' Open orders stay until they are delivered.', delKeep: ' Order records stay with the store for accounting. Write to us if you want those erased too.', delRe: 'For your account\'s safety: log out, log in again, then press Delete account.', delErr: 'Could not delete the account now. Please try again.' }
 };
 const $ = s => document.querySelector(s);
-let user = null, profile = null, qtyGet = () => 1, lang = () => 'ar', flash = '';
+let user = null, profile = null, qtyGet = () => 1, lang = () => 'ar', acctOpen = false;
 export async function mount(opts) {
   qtyGet = opts.qty; lang = opts.lang;
   const box = $('#acct'); if (!box) return;
@@ -46,9 +46,17 @@ async function history() {
   return s.docs.map(x => x.data()).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0)).slice(0, 5);
 }
 const num = n => Number(n).toLocaleString(lang() === 'ar' ? 'ar-EG' : 'en-GB');
+function toast(msg) {
+  const d = document.createElement('div');
+  d.className = 'acct-toast';
+  d.textContent = msg;
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 8000);
+}
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 export async function render() {
   const box = $('#acct'); if (!box) return; const t = S[lang()];
+  const cur = box.querySelector('details'); if (cur) acctOpen = cur.open;
   if (!user) {
     box.innerHTML = `<details class="acct-d"><summary>${t.hi} <b>${t.in}</b> / <b>${t.up}</b></summary>
       <div class="acct-f"><input id="aEm" type="email" autocomplete="email" placeholder="${t.em}" dir="ltr"><input id="aPw" type="password" autocomplete="current-password" placeholder="${t.pw}" dir="ltr">
@@ -59,7 +67,8 @@ export async function render() {
       try { const { au, auth } = await fb(); create ? await au.createUserWithEmailAndPassword(auth, em, pw) : await au.signInWithEmailAndPassword(auth, em, pw); window.mpTrack && mpTrack(create ? 'sign_up' : 'login', { method: 'email' }); }
       catch (e) { $('#aErr').textContent = create ? t.err2 : t.err; }
     };
-    if (flash) { $('#aErr').textContent = flash; $('#aErr').classList.add('ok'); flash = ''; }
+    const det = box.querySelector('details');
+    if (det) det.open = acctOpen;
     $('#aIn').onclick = () => go(false); $('#aUp').onclick = () => go(true);
     $('#aFp').onclick = async () => {
       const em = $('#aEm').value.trim(); $('#aErr').textContent = '';
@@ -90,7 +99,8 @@ export async function render() {
       try { await fs.deleteDoc(fs.doc(db, 'users', user.uid)); } catch (e) {}
       try { await au.deleteUser(user); }
       catch (e) { if (e && e.code === 'auth/requires-recent-login') { $('#aErr').textContent = t.delRe; $('#aDelY').disabled = false; return; } throw e; }
-      flash = t.delDone + (open ? t.delOpen : '') + t.delKeep;
+      toast(t.delDone + (open ? t.delOpen : '') + t.delKeep);
+      acctOpen = false;
     } catch (e) { $('#aErr').textContent = t.delErr; $('#aDelY').disabled = false; }
   };
   showDel();

@@ -107,3 +107,5 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px soli
 .acct-delbox p{margin-bottom:10px;line-height:1.6}
 .acct-delbox .acct-r{display:flex;gap:8px}
 .alert.ok{color:#2f6b3a}
+.acct-r .btn{flex:1;white-space:nowrap;padding:10px 12px;font-size:14px;border-radius:10px;min-height:44px}
+.acct-toast{position:fixed;z-index:60;left:50%;bottom:22px;transform:translateX(-50%);max-width:min(420px,92vw);background:#2f6b3a;color:#fff;padding:12px 16px;border-radius:12px;font:14px/1.6 Cairo,Outfit,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25);text-align:center}
