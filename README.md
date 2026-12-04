@@ -7,9 +7,13 @@ Four scroll scenes, a 3D bottle (three.js, TRELLIS shape + real label photos), a
 - `index.html`, `style.css`, `app.js`: the whole site, no build step.
 - `bottle3d.js`: bundled three.js renderer (source in `tools/bottle3d.src.js`, rebuild with `npx esbuild tools/bottle3d.src.js --bundle --minify --format=esm --outfile=bottle3d.js` after installing `three`).
 - `img/`: plates, label atlas (`bottle-atlas.jpg`), 3D model (`bottle.glb`), thumbnails.
+- `accounts.js`: customer accounts (Firebase Auth email/password, `users/{uid}` profile, one-click order, order history). Loaded lazily when the order drawer opens.
+- `analytics.js`: GA4 with Consent Mode v2. `GA_ID` is set to the live measurement ID; empty it to turn analytics and the consent banner off.
 - `firebase-config.js`: public web config of the Firebase project `mepapple-store` (not a secret).
 - `firestore.rules`: security rules (see HANDOVER.md).
 - `tools/`: scripts that generated the island/water plates.
+- `launch.sh`, `robots.launch.txt`: the one-command launch flip (real domain, drop `noindex`, allow crawlers).
+- `sitemap.xml`, `robots.txt`: SEO files. `robots.txt` currently blocks all crawlers while the site is private.
 
 ## Run locally
 `python3 -m http.server 8000` then open http://localhost:8000. Add `?2d=1` to force the 2D fallback.
@@ -18,6 +22,6 @@ Four scroll scenes, a 3D bottle (three.js, TRELLIS shape + real label photos), a
 1. `npm i -g firebase-tools && firebase login`
 2. `firebase use mepapple-store`
 3. `firebase deploy --only hosting,firestore:rules`
-Any static host works too (Netlify, Cloudflare Pages, Surge). Remove the `noindex` meta tag in `index.html` at launch.
+Any static host works too (Netlify, Cloudflare Pages, Surge). At launch run `./launch.sh your-domain.com`; it sets the real domain everywhere and removes the `noindex` meta. Do not remove `noindex` before the owner approves going public.
 
 See HANDOVER.md for security, known gaps and what is not production-ready.

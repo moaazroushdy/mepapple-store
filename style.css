@@ -90,7 +90,8 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px soli
 .acct-r{display:flex;gap:8px}.acct-r .btn{margin-top:8px}
 .btn.ghost{opacity:1;transform:none;pointer-events:auto;background:transparent;color:var(--ink);border-color:rgba(0,0,0,.3);width:100%;font-family:inherit}
 .acct-n{font-size:12.5px;opacity:.75;margin:6px 0;line-height:1.5}
-.acct-in{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13.5px;padding:6px 0}
-.acct-lo{background:none;border:0;text-decoration:underline;font:inherit;cursor:pointer;color:var(--ink)}
+.acct-in{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13.5px;padding:6px 0;flex-wrap:wrap}
+.acct-in>span{min-width:0;overflow-wrap:anywhere}
+.acct-lo{white-space:nowrap;flex:none;background:none;border:0;text-decoration:underline;font:inherit;cursor:pointer;color:var(--ink)}
 #aHist h4{margin:12px 0 4px;font-size:14px}.acct-h{list-style:none;margin:0;padding:0;font-size:13px}
 .acct-h li{display:flex;gap:10px;justify-content:space-between;padding:6px 0;border-top:1px solid rgba(0,0,0,.08)}.acct-h em{font-style:normal;opacity:.7}

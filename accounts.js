@@ -45,6 +45,7 @@ async function history() {
   const s = await fs.getDocs(q);
   return s.docs.map(x => x.data()).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0)).slice(0, 5);
 }
+const num = n => Number(n).toLocaleString(lang() === 'ar' ? 'ar-EG' : 'en-GB');
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 export async function render() {
   const box = $('#acct'); if (!box) return; const t = S[lang()];
@@ -62,7 +63,7 @@ export async function render() {
   }
   const ok = profile && profile.name && profile.phone && profile.address;
   box.innerHTML = `<div class="acct-in"><span>${t.as} <b dir="ltr">${esc(user.email)}</b></span><button type="button" class="acct-lo" id="aOut">${t.out}</button></div>
-    ${ok ? `<button type="button" class="btn solid" id="aOne">${t.one} · ${140 * qtyGet()} EGP</button><p class="acct-n">${t.oneS}<br>${esc(profile.name)} · ${esc(profile.governorate || '')} · ${esc(profile.address)}</p>` : `<p class="acct-n">${t.need}</p>`}
+    ${ok ? `<button type="button" class="btn solid" id="aOne">${t.one} · ${num(140 * qtyGet())} ${lang() === 'ar' ? 'جنيه' : 'EGP'}</button><p class="acct-n">${t.oneS}<br>${esc(profile.name)} · ${esc(profile.governorate || '')} · ${esc(profile.address)}</p>` : `<p class="acct-n">${t.need}</p>`}
     <p class="alert" id="aErr"></p><div id="aHist"></div>`;
   $('#aOut').onclick = async () => { const { au, auth } = await fb(); await au.signOut(auth); };
   const one = $('#aOne');
@@ -71,5 +72,5 @@ export async function render() {
     try { await placeOrder(profile, qtyGet(), lang()); window.mpTrack && mpTrack('purchase', { currency: 'EGP', value: 140 * qtyGet(), transaction_id: 'o' + Date.now() }); const f = $('#orderForm'); f.hidden = true; $('#done').hidden = false; $('#acct').hidden = true; }
     catch (e) { $('#aErr').textContent = t.x; one.disabled = false; }
   };
-  try { const h = await history(); $('#aHist').innerHTML = `<h4>${t.hist}</h4>` + (h.length ? '<ul class="acct-h">' + h.map(o => `<li><span>${o.createdAt ? new Date(o.createdAt.seconds * 1000).toLocaleDateString(lang() === 'ar' ? 'ar-EG' : 'en-GB') : ''}</span><span>${o.qty} × 140 = ${o.total} EGP</span><em>${t.st[o.status] || o.status}</em></li>`).join('') + '</ul>' : `<p class="acct-n">${t.none}</p>`); } catch (e) {}
+  try { const h = await history(); $('#aHist').innerHTML = `<h4>${t.hist}</h4>` + (h.length ? '<ul class="acct-h">' + h.map(o => `<li><span>${o.createdAt ? new Date(o.createdAt.seconds * 1000).toLocaleDateString(lang() === 'ar' ? 'ar-EG' : 'en-GB') : ''}</span><span>${num(o.qty)} × ${num(140)} = ${num(o.total)} ${lang() === 'ar' ? 'جنيه' : 'EGP'}</span><em>${t.st[o.status] || o.status}</em></li>`).join('') + '</ul>' : `<p class="acct-n">${t.none}</p>`); } catch (e) {}
 }
