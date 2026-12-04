@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="intro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mepapple | ميبابل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Playfair+Display:wght@400;500&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <nav id="nav" aria-label="Main">
+    <a href="#" data-go="0" data-i18n="nav0">Home</a>
+    <a href="#" data-go="1" data-i18n="nav1">Product</a>
+    <a href="#" data-go="2" data-i18n="nav2">Details</a>
+    <a href="#" data-order data-i18n="nav3">Order</a>
+    <button id="langBtn" type="button" aria-label="Language">EN</button>
+  </nav>
+
+  <section id="hero" aria-label="Mepapple">
+    <div class="frame" id="heroFrame">
+      <img class="plate" src="img/hero.jpg" alt="" draggable="false">
+      <div class="mist m1"></div><div class="mist m2"></div>
+      <i class="ripple r1"></i><i class="ripple r2"></i><i class="ripple r3"></i>
+    </div>
+    <h1 id="mark">MEPAPPLE</h1>
+  </section>
+
+  <section id="ingr" class="ingr" aria-label="Pack facts">
+    <div class="chip"><div class="in-w"><span class="disc"><i style="background-image:url(img/c1.jpg)"></i></span><b data-i18n="c1n"></b><em data-i18n="c1s"></em></div></div>
+    <div class="chip"><div class="in-w"><span class="disc"><i style="background-image:url(img/c2.jpg)"></i></span><b data-i18n="c2n"></b><em data-i18n="c2s"></em></div></div>
+    <div class="chip"><div class="in-w"><span class="disc"><i style="background-image:url(img/c3.jpg)"></i></span><b data-i18n="c3n"></b><em data-i18n="c3s"></em></div></div>
+    <div class="chip"><div class="in-w"><span class="disc"><i style="background-image:url(img/c4.jpg)"></i></span><b data-i18n="c4n"></b><em data-i18n="c4s"></em></div></div>
+    <div class="chip"><div class="in-w"><span class="disc"><i style="background-image:url(img/c5.jpg)"></i></span><b data-i18n="c5n"></b><em data-i18n="c5s"></em></div></div>
+  </section>
+
+  <section id="bene" class="bene" aria-label="Details">
+    <div class="rows" id="rows">
+      <div class="row"><span class="disc th"><i style="background-image:url(img/t1.jpg)"></i></span><div><h3 data-i18n="b1h"></h3><p data-i18n="b1p"></p></div></div>
+      <div class="row"><span class="disc th"><i style="background-image:url(img/t2.jpg)"></i></span><div><h3 data-i18n="b2h"></h3><p data-i18n="b2p"></p></div></div>
+      <div class="row"><span class="disc th"><i style="background-image:url(img/t3.jpg)"></i></span><div><h3 data-i18n="b3h"></h3><p data-i18n="b3p"></p></div></div>
+    </div>
+  </section>
+
+  <section id="scene" class="scene" aria-label="Order">
+    <div class="frame" id="sceneFrame"><img class="plate" src="img/scene.jpg" alt="" draggable="false"></div>
+    <div class="cta" id="cta">
+      <h2 class="tag"><span data-i18n="tag1"></span><br><span data-i18n="tag2"></span></h2>
+      <a href="#" class="btn" data-order data-i18n="btn"></a>
+    </div>
+  </section>
+
+  <img id="dishBack" class="dish" src="img/dish-back.png" alt="" draggable="false">
+  <canvas id="jar" width="288" height="480" role="img" aria-label="Mepapple"></canvas>
+  <img id="dishFront" class="dish" src="img/dish-front.png" alt="" draggable="false">
+</div>
+
+<aside id="drawer" aria-hidden="true">
+  <div class="dwrap">
+    <button type="button" id="dClose" aria-label="Close">×</button>
+    <h2 data-i18n="oh"></h2>
+    <p class="dnote" data-i18n="oc"></p>
+    <form id="orderForm" novalidate>
+      <div class="qtyrow"><span data-i18n="oq"></span>
+        <div class="qty"><button type="button" id="qm" aria-label="-">−</button><output id="qv">1</output><button type="button" id="qp" aria-label="+">+</button></div></div>
+      <label><span data-i18n="of1"></span><input name="name" autocomplete="name" required></label>
+      <label><span data-i18n="of2"></span><input name="phone" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" required dir="ltr"></label>
+      <label><span data-i18n="of3"></span><input name="governorate" required></label>
+      <label><span data-i18n="of4"></span><textarea name="address" rows="2" required></textarea></label>
+      <div class="total"><span data-i18n="ot"></span><b id="tv">140</b></div>
+      <p class="err" id="err" role="alert"></p>
+      <button type="submit" class="btn solid" id="sub" data-i18n="os"></button>
+    </form>
+    <div id="done" hidden><h3 data-i18n="od1"></h3><p data-i18n="od2"></p></div>
+  </div>
+</aside>
+<script src="app.js"></script>
+</body>
+</html>
