@@ -6,4 +6,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://YOUR-DOMAIN.example/?lang=en"/>
     <lastmod>2026-12-04</lastmod>
   </url>
+  <url>
+    <loc>https://YOUR-DOMAIN.example/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://YOUR-DOMAIN.example/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://YOUR-DOMAIN.example/privacy.html?lang=en"/>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://YOUR-DOMAIN.example/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://YOUR-DOMAIN.example/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://YOUR-DOMAIN.example/terms.html?lang=en"/>
+    <lastmod>2026-12-05</lastmod>
+  </url>
 </urlset>

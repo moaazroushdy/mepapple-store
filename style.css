@@ -95,3 +95,15 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px soli
 .acct-lo{white-space:nowrap;flex:none;background:none;border:0;text-decoration:underline;font:inherit;cursor:pointer;color:var(--ink)}
 #aHist h4{margin:12px 0 4px;font-size:14px}.acct-h{list-style:none;margin:0;padding:0;font-size:13px}
 .acct-h li{display:flex;gap:10px;justify-content:space-between;padding:6px 0;border-top:1px solid rgba(0,0,0,.08)}.acct-h em{font-style:normal;opacity:.7}
+
+.legal{margin-top:22px;padding-top:14px;border-top:1px solid rgba(42,33,24,.12);font-size:13px;color:var(--sec)}
+.legal a{color:var(--sec);text-decoration:underline;text-underline-offset:3px}
+.legal a:hover{color:var(--accent)}
+.acct-fp{display:inline-block;margin-top:2px;background:none;border:0;padding:0;font:inherit;font-size:13px;color:var(--sec);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.acct-fp:hover{color:var(--accent)}
+.acct-del{margin-top:14px;background:none;border:0;padding:0;font:inherit;font-size:13px;color:rgba(200,48,47,.85);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.acct-del:hover{color:var(--accent)}
+.acct-delbox{margin-top:12px;padding:12px 14px;border:1px solid rgba(200,48,47,.35);background:rgba(200,48,47,.05);border-radius:10px;font-size:13.5px;color:var(--sec)}
+.acct-delbox p{margin-bottom:10px;line-height:1.6}
+.acct-delbox .acct-r{display:flex;gap:8px}
+.alert.ok{color:#2f6b3a}

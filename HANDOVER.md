@@ -33,7 +33,7 @@ Verified by REST calls with only the public API key:
 10. Hosting: the preview is on a free Surge subdomain. A custom domain, HTTPS with HSTS and real hosting plan are needed for launch. Remove the `noindex` tag only on the owner's go-ahead.
 11. Firebase is on the free Spark plan under a personal Google account. Quotas and ownership must be transferred to the buyer.
 12. No password reset or email verification flow for customers yet: a customer who forgets the password has no self-service route. Firebase's built-in reset email can be added (one screen).
-13. No account deletion or "delete my data" path. Under Egyptian data-protection practice a store should offer one; today it is a manual admin job in the Firebase console.
+13. Account deletion removes the account and saved profile, but order records stay (name, phone, address) for accounting. Erasing those is a manual admin step in the Firebase console. The live Firestore rules do not let a customer delete their own orders, so the client cannot do it. If full self-service erasure is wanted, add the rule `allow delete: if request.auth != null && resource.data.uid == request.auth.uid` for finished orders and re-publish.
 14. Customer order history is limited to the newest 20 documents fetched, of which 5 are shown. Fine at launch volume, needs pagination later.
 15. The GA4 data stream URL is still the Surge preview address. At launch, change it in Admin > Data streams > Mepapple store web > Stream URL; the measurement ID stays the same.
 
@@ -42,6 +42,9 @@ Verified by REST calls with only the public API key:
 - On the first signed-in order the customer's name, phone, governorate and address are saved to `users/{uid}`. Next visit the form is pre-filled, and a "One-click order" button appears in the drawer.
 - "Your orders" lists the customer's own orders with date, quantity, total and status.
 - Verified with Playwright against the deployed preview on 5 Dec 2026 at 390x844 and 1280x800: guest order, register, log out, log back in, signed-in order, one-click order, history showing both orders, no console errors.
+- "Forgot password?" sends the Firebase reset email to the address typed in the form.
+- "Delete account" asks for confirmation, then deletes the `users/{uid}` document and the Firebase Auth user. Order records are kept for accounting, as the privacy policy states. If Firebase refuses because the sign-in is not recent, the customer is told to log out and back in first.
+- Legal pages: `privacy.html` and `terms.html`, Arabic by default with `?lang=en`. Both are drafts: they carry a visible draft banner and highlighted placeholders (`[DELIVERY-TIME]`, `[DELIVERY-FEE]`, `[RETURNS-POLICY]`, `[CONTACT-EMAIL]`) that the owner must fill. `launch.sh` removes the banners; the placeholders must be replaced by hand.
 - Test accounts were created in the live project (`qa.instinct.mepapple+...@example.com`) with orders labelled "طلب اختبار - تجاهل". Delete them in Firebase Console > Authentication and Firestore before launch.
 
 ## Analytics (GA4)
@@ -58,6 +61,9 @@ Verified by REST calls with only the public API key:
 
 ## Launch flip
 `./launch.sh your-domain.com` in the repo root replaces `YOUR-DOMAIN.example` in `index.html` and `sitemap.xml`, removes the `noindex` meta, and swaps `robots.txt` for `robots.launch.txt`. One command, then commit and deploy. Do not run it until the owner approves going public.
+
+## Legal pages (draft)
+`privacy.html` and `terms.html` describe only what the code actually does: what is stored, who sees it, how long, the cookies set, and how to delete an account. The terms state the label claim, that the product is not a medicine, the 140 EGP price, cash on delivery, and phone confirmation before shipping. They do not invent a company name, address, registration or return policy. Before launch the owner must fill `[CONTACT-EMAIL]`, `[DELIVERY-TIME]`, `[DELIVERY-FEE]` and `[RETURNS-POLICY]`, and have the wording reviewed.
 
 ## Handing the project over
 Transfer: both GitHub repos, the Firebase project (add the buyer as Owner, then remove the seller), the Hugging Face and hosting accounts if desired, and rotate the admin password. Revoke the GitHub classic token used for builds.

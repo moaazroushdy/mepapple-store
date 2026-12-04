@@ -10,7 +10,7 @@ b3h:'التخزين',b3p:'يحفظ بعيدًا عن متناول الأطفال
 tag1:'ميبابل،',tag2:'صنع في مصر',btn:'اطلب الآن · ١٤٠ جنيه',
 oh:'اطلب ميبابل',oc:'الدفع نقدًا عند الاستلام فقط. السعر ١٤٠ جنيه للعبوة.',oq:'الكمية',of1:'الاسم',of2:'رقم الموبايل',of3:'المحافظة',of4:'العنوان بالتفصيل',ot:'الإجمالي (جنيه)',os:'تأكيد الطلب',
 od1:'تم استلام طلبك',od2:'سنتواصل معك لتأكيد الطلب. الدفع عند الاستلام.',
-e1:'اكتب الاسم',e2:'رقم الموبايل غير صحيح',e3:'اكتب المحافظة',e4:'اكتب العنوان',e5:'تعذر إرسال الطلب، حاول مرة أخرى',lang:'EN'},
+e1:'اكتب الاسم',e2:'رقم الموبايل غير صحيح',e3:'اكتب المحافظة',e4:'اكتب العنوان',e5:'تعذر إرسال الطلب، حاول مرة أخرى',lang:'EN',pp:'سياسة الخصوصية',tp:'الشروط والأحكام'},
 en:{nav0:'Home',nav1:'Product',nav2:'Details',nav3:'Order',
 c1n:'Dietary supplement',c1s:'Mepapple',c2n:'30 capsules',c2s:'Hard gelatin',c3n:'Made in Egypt',c3s:'By Med Care',c4n:'Daily use',c4s:'One with a meal',c5n:'NFSA reg.',c5s:'No. 4252/2022',
 b1h:'Red blood cells & haemoglobin',b1p:'Contributes to normal formation of red blood cells and haemoglobin.',
@@ -19,11 +19,12 @@ b3h:'Storage',b3p:'Keep out of reach of children. Store in a dry place, not abov
 tag1:'MEPAPPLE,',tag2:'MADE IN EGYPT.',btn:'Order · 140 EGP',
 oh:'Order Mepapple',oc:'Cash on delivery only. 140 EGP per pack.',oq:'Quantity',of1:'Name',of2:'Mobile number',of3:'Governorate',of4:'Full address',ot:'Total (EGP)',os:'Confirm order',
 od1:'Order received',od2:'We will contact you to confirm. Pay on delivery.',
-e1:'Enter your name',e2:'Enter a valid mobile number',e3:'Enter your governorate',e4:'Enter your address',e5:'Could not send the order, please try again',lang:'ع'}};
+e1:'Enter your name',e2:'Enter a valid mobile number',e3:'Enter your governorate',e4:'Enter your address',e5:'Could not send the order, please try again',lang:'ع',pp:'Privacy policy',tp:'Terms'}};
 let lang=(new URLSearchParams(location.search).get('lang')==='en'?'en':(localStorage.getItem('mp_lang')||'ar'));
 function applyLang(){
   const d=T[lang]; document.title=lang==='ar'?'ميبابل Mepapple | مكمل غذائي ٣٠ كبسولة | ١٤٠ جنيه':'Mepapple | Dietary supplement, 30 capsules | 140 EGP'; document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr';
   $$('[data-i18n]').forEach(e=>{e.textContent=d[e.dataset.i18n]});
+  $$('.legal a').forEach(a=>{const u=new URL(a.getAttribute('href'),location.href);if(lang==='en')u.searchParams.set('lang','en');else u.searchParams.delete('lang');a.href=u.pathname.split('/').pop()+u.search});
   $('#langBtn').textContent=d.lang; $('#tv').textContent=140*qty;
   if(window.__ready) layout(true);
 }
