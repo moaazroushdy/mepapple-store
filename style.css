@@ -83,3 +83,14 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px soli
 @media (prefers-reduced-motion:reduce){.mist,.ripple{animation:none}.in-w,.row,.tag,.btn,#drawer{transition:none}}
 
 .seo-text{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+#acct{margin:6px 0 10px}#acct[hidden]{display:none}
+.acct-d summary{cursor:pointer;font-size:14px;padding:8px 0;color:var(--ink)}
+.acct-f input{width:100%;margin:4px 0;padding:11px 12px;border:1px solid rgba(0,0,0,.18);border-radius:10px;font:inherit;background:#fff}
+.acct-r{display:flex;gap:8px}.acct-r .btn{margin-top:8px}
+.btn.ghost{opacity:1;transform:none;pointer-events:auto;background:transparent;color:var(--ink);border-color:rgba(0,0,0,.3);width:100%;font-family:inherit}
+.acct-n{font-size:12.5px;opacity:.75;margin:6px 0;line-height:1.5}
+.acct-in{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13.5px;padding:6px 0}
+.acct-lo{background:none;border:0;text-decoration:underline;font:inherit;cursor:pointer;color:var(--ink)}
+#aHist h4{margin:12px 0 4px;font-size:14px}.acct-h{list-style:none;margin:0;padding:0;font-size:13px}
+.acct-h li{display:flex;gap:10px;justify-content:space-between;padding:6px 0;border-top:1px solid rgba(0,0,0,.08)}.acct-h em{font-style:normal;opacity:.7}

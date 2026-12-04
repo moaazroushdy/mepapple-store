@@ -217,14 +217,14 @@ addEventListener('keydown',e=>{if(drawerOpen){if(e.key==='Escape')closeDrawer();
   else if(k==='End'){e.preventDefault();lockUntil=performance.now()+1000;go(3)}});
 $$('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();lockUntil=performance.now()+1000;go(+a.dataset.go)}));
 $$('[data-order]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openDrawer()}));
-$('#langBtn').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('mp_lang',lang);applyLang()});
+$('#langBtn').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('mp_lang',lang);applyLang();if(acctMounted)import('./accounts.js').then(m=>m.render())});
 addEventListener('resize',()=>layout(true));
 // ---------- drawer / order
 const drawer=$('#drawer');
-function openDrawer(){drawerOpen=true;drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');setTimeout(()=>drawer.querySelector('input').focus({preventScroll:true}),400)}
+let acctMounted=false;function openDrawer(){if(!acctMounted){acctMounted=true;import('./accounts.js').then(m=>m.mount({qty:()=>qty,lang:()=>lang})).catch(()=>{})}window.mpTrack&&mpTrack('begin_checkout',{currency:'EGP',value:140*qty,items:[{item_name:'Mepapple',price:140,quantity:qty}]});drawerOpen=true;drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');setTimeout(()=>drawer.querySelector('input').focus({preventScroll:true}),400)}
 function closeDrawer(){drawerOpen=false;drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true')}
 $('#dClose').onclick=closeDrawer;
-function upQty(d){qty=Math.max(1,Math.min(10,qty+d));$('#qv').textContent=qty;$('#tv').textContent=140*qty}
+function upQty(d){qty=Math.max(1,Math.min(10,qty+d));$('#qv').textContent=qty;$('#tv').textContent=140*qty;if(acctMounted)import('./accounts.js').then(m=>m.render())}
 $('#qm').onclick=()=>upQty(-1);$('#qp').onclick=()=>upQty(1);
 $('#orderForm').addEventListener('submit',async ev=>{ev.preventDefault();
   const f=ev.target,d=T[lang],err=$('#err'),v=n=>f.elements[n].value.trim();
@@ -235,10 +235,9 @@ $('#orderForm').addEventListener('submit',async ev=>{ev.preventDefault();
   if(v('address').length<5){err.textContent=d.e4;return}
   err.textContent='';const b=$('#sub');b.disabled=true;
   try{
-    const [{initializeApp},{getFirestore,collection,addDoc,serverTimestamp}]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js')]);
-    const {firebaseConfig}=await import('./firebase-config.js');
-    const db=getFirestore(initializeApp(firebaseConfig));
-    await addDoc(collection(db,'orders'),{name:v('name'),phone,governorate:v('governorate'),address:v('address'),qty,unitPrice:140,total:140*qty,notes:'Cash on delivery',status:'new',lang,createdAt:serverTimestamp()});
+    const A=await import('./accounts.js');
+    await A.placeOrder({name:v('name'),phone,governorate:v('governorate'),address:v('address')},qty,lang);
+    window.mpTrack&&mpTrack('purchase',{currency:'EGP',value:140*qty,transaction_id:'o'+Date.now(),items:[{item_name:'Mepapple',price:140,quantity:qty}]});
     f.hidden=true;$('#done').hidden=false;
   }catch(e){err.textContent=d.e5;b.disabled=false}
 });

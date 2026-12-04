@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# AI search crawlers are allowed so the product can be cited in AI answers.
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Googlebot
+Allow: /
+
+Sitemap: https://YOUR-DOMAIN.example/sitemap.xml
