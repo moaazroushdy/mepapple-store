@@ -164,7 +164,7 @@ function drawBottle(th){
     }}
   ctx.putImageData(img,0,0);
 }
-let thetaT0=performance.now(),render3=null;const FRONT=0;
+let thetaT0=performance.now(),render3=null,idle=0,rotUser=0,rotVel=0,dragging=false,mouseOff=0,mouseT=0,tiltOff=0,tiltT=0;const FRONT=0;
 function frame(now){
   requestAnimationFrame(frame);
   for(const k in ch)ch[k].step(now);
@@ -181,7 +181,11 @@ function frame(now){
   const tr=`translate3d(${hx}px,${hy}px,0)`;dB.style.transform=tr;dF.style.transform=tr;
   const light=ch.scene.v>.96;if(light!==navLight){navLight=light;nav.classList.toggle('light',light)}
   if(now-lastDraw>33){lastDraw=now;
-    let th=0;if(!reduce){const u=(now-thetaT0)/1000*.7;th=u-.9*Math.sin(u)}
+    const dt=Math.min(.1,(now-(frame.p||now))/1000);frame.p=now;
+    if(!dragging){rotVel*=Math.pow(.04,dt);rotUser+=rotVel*dt}
+    idle+=dt*(reduce?.35:.8);
+    mouseOff+=(mouseT-mouseOff)*Math.min(1,dt*6);tiltOff+=(tiltT-tiltOff)*Math.min(1,dt*6);
+    const th=idle+rotUser+mouseOff+tiltOff;
     if(render3)render3(th);else drawBottle(th)}
 }
 // ---------- input
@@ -192,9 +196,20 @@ addEventListener('wheel',e=>{e.preventDefault();if(drawerOpen)return;const now=p
   if(now-lastT>160||a>lastA*1.6+4)acc=0;lastT=now;lastA=a;
   if(now<lockUntil)return;acc+=d;if(Math.abs(acc)>24){step(Math.sign(acc));acc=0}},{passive:false});
 let ty=null,tdone=false;
-addEventListener('touchstart',e=>{if(e.target.closest('#drawer'))return;ty=e.touches[0].clientY;tdone=false},{passive:true});
-addEventListener('touchmove',e=>{if(e.target.closest('#drawer'))return;e.preventDefault();if(ty===null||tdone)return;const dy=ty-e.touches[0].clientY;if(Math.abs(dy)>40){tdone=true;step(Math.sign(dy))}},{passive:false});
-addEventListener('touchend',()=>{ty=null});
+let tx=null,horiz=null,lastX=0,lastTT=0;
+addEventListener('touchstart',e=>{if(e.target.closest('#drawer'))return;ty=e.touches[0].clientY;tx=lastX=e.touches[0].clientX;lastTT=performance.now();tdone=false;horiz=null;rotVel=0},{passive:true});
+addEventListener('touchmove',e=>{if(e.target.closest('#drawer'))return;e.preventDefault();if(ty===null||tdone&&horiz!==true)return;const X=e.touches[0].clientX,dy=ty-e.touches[0].clientY,dxT=X-tx;
+  if(horiz===null&&(Math.abs(dxT)>10||Math.abs(dy)>10))horiz=Math.abs(dxT)>Math.abs(dy)*1.2;
+  if(horiz){dragging=true;const nn=performance.now(),d=(X-lastX)*.014;rotUser+=d;rotVel=d/Math.max(.008,(nn-lastTT)/1000);lastX=X;lastTT=nn;return}
+  if(Math.abs(dy)>40){tdone=true;step(Math.sign(dy))}},{passive:false});
+addEventListener('touchend',()=>{ty=null;dragging=false;rotVel=Math.max(-8,Math.min(8,rotVel));askTilt()});
+let md=false,mx=0,mT=0;
+addEventListener('mousedown',e=>{if(e.target.closest('#drawer,a,button,input,textarea'))return;md=true;dragging=true;mx=e.clientX;mT=performance.now();rotVel=0});
+addEventListener('mousemove',e=>{if(md){const nn=performance.now(),d=(e.clientX-mx)*.012;rotUser+=d;rotVel=d/Math.max(.008,(nn-mT)/1000);mx=e.clientX;mT=nn}else mouseT=(e.clientX/innerWidth-.5)*.9});
+addEventListener('mouseup',()=>{md=false;dragging=false;rotVel=Math.max(-8,Math.min(8,rotVel))});
+let tiltAsked=false;
+function onTilt(e){if(e.gamma==null)return;tiltT=Math.max(-35,Math.min(35,e.gamma))/35*.8}
+function askTilt(){if(tiltAsked)return;tiltAsked=true;try{const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission==='function'){D.requestPermission().then(r=>{if(r==='granted')addEventListener('deviceorientation',onTilt)}).catch(()=>{})}else if(D)addEventListener('deviceorientation',onTilt)}catch(_){}}
 addEventListener('keydown',e=>{if(drawerOpen){if(e.key==='Escape')closeDrawer();return}
   const k=e.key;if(k==='ArrowDown'||k==='PageDown'||k===' '){e.preventDefault();step(1)}
   else if(k==='ArrowUp'||k==='PageUp'){e.preventDefault();step(-1)}
@@ -241,7 +256,7 @@ async function boot(){
   drawBottle(0);
   try{const q=new URLSearchParams(location.search);if(q.get('2d')!=='1'){
     const cv=document.createElement('canvas');cv.width=480;cv.height=800;cv.id='jar';cv.setAttribute('role','img');cv.setAttribute('aria-label','Mepapple');
-    const mod=await Promise.race([import('./bottle3d.js').then(m=>m.init(cv,{glb:'img/bottle.glb',atlas:'img/bottle-atlas.jpg',front:parseFloat(q.get('front')||FRONT)})),new Promise((_,r)=>setTimeout(()=>r(new Error('3d timeout')),6000))]);
+    const mod=await Promise.race([import('./bottle3d.js').then(m=>m.init(cv,{glb:'img/bottle.glb',atlas:'img/bottle-atlas.jpg',front:parseFloat(q.get('front')||FRONT)})),new Promise((_,r)=>setTimeout(()=>r(new Error('3d timeout')),15000))]);
     jarEl.replaceWith(cv);jarEl=cv;render3=mod.render;window.__b3=mod;layout(true)}}catch(e){console.warn('3D fallback',e&&e.message)}
   if(!reduce)ch.intro.snap(.276);
   requestAnimationFrame(()=>{document.documentElement.classList.remove('intro');if(!reduce)ch.intro.to(0,1600,EI);requestAnimationFrame(frame)});
