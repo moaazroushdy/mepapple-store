@@ -139,7 +139,7 @@ function go(n,instant){
   document.body.classList.toggle('hero-off',n!==0);
 }
 // ---------- frame loop
-const jarEl=$('#jar'),dB=$('#dishBack'),dF=$('#dishFront'),heroFrame=$('#heroFrame'),heroEl=$('#hero'),beneEl=$('#bene'),sceneEl=$('#scene'),rowsEl=$('#rows'),nav=$('#nav');
+let jarEl=$('#jar'),dB=$('#dishBack'),dF=$('#dishFront'),heroFrame=$('#heroFrame'),heroEl=$('#hero'),beneEl=$('#bene'),sceneEl=$('#scene'),rowsEl=$('#rows'),nav=$('#nav');
 let atlas=null,ctx=jarEl.getContext('2d'),img=ctx.createImageData(288,480),px=new Uint32Array(img.data.buffer),PH,PHI=null,CPH=null,lastDraw=0;
 function buildTables(prof){
   const W=288,H=480;PHI=new Float32Array(W*H);CPH=new Float32Array(W*H);
@@ -164,7 +164,7 @@ function drawBottle(th){
     }}
   ctx.putImageData(img,0,0);
 }
-let thetaT0=performance.now();
+let thetaT0=performance.now(),render3=null;const FRONT=0;
 function frame(now){
   requestAnimationFrame(frame);
   for(const k in ch)ch[k].step(now);
@@ -182,7 +182,7 @@ function frame(now){
   const light=ch.scene.v>.96;if(light!==navLight){navLight=light;nav.classList.toggle('light',light)}
   if(now-lastDraw>33){lastDraw=now;
     let th=0;if(!reduce){const u=(now-thetaT0)/1000*.7;th=u-.9*Math.sin(u)}
-    drawBottle(th)}
+    if(render3)render3(th);else drawBottle(th)}
 }
 // ---------- input
 let lockUntil=0,lastT=0,lastA=0,acc=0,drawerOpen=false;
@@ -239,6 +239,10 @@ async function boot(){
     atlas=new Uint32Array(x.getImageData(0,0,768,480).data.buffer)}}catch(e){}
   window.__ready=true;layout(true);
   drawBottle(0);
+  try{const q=new URLSearchParams(location.search);if(q.get('2d')!=='1'){
+    const cv=document.createElement('canvas');cv.width=480;cv.height=800;cv.id='jar';cv.setAttribute('role','img');cv.setAttribute('aria-label','Mepapple');
+    const mod=await Promise.race([import('./bottle3d.js').then(m=>m.init(cv,{glb:'img/bottle.glb',atlas:'img/bottle-atlas.jpg',front:parseFloat(q.get('front')||FRONT)})),new Promise((_,r)=>setTimeout(()=>r(new Error('3d timeout')),6000))]);
+    jarEl.replaceWith(cv);jarEl=cv;render3=mod.render;window.__b3=mod;layout(true)}}catch(e){console.warn('3D fallback',e&&e.message)}
   if(!reduce)ch.intro.snap(.276);
   requestAnimationFrame(()=>{document.documentElement.classList.remove('intro');if(!reduce)ch.intro.to(0,1600,EI);requestAnimationFrame(frame)});
 }
