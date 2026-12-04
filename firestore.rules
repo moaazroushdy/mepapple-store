@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.uid == 'gIWq0JFxZoYn6UkaW7C0F5l1slE2';
+    }
+    function validOrder() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['name','phone','address','governorate','qty','unitPrice','total','notes','status','createdAt','lang','items'])
+        && d.name is string && d.name.size() > 1 && d.name.size() < 100
+        && d.phone is string && d.phone.size() >= 8 && d.phone.size() < 20
+        && d.address is string && d.address.size() > 4 && d.address.size() < 300
+        && d.governorate is string && d.governorate.size() < 60
+        && d.qty is int && d.qty >= 1 && d.qty <= 50
+        && d.status == 'new';
+    }
+    match /orders/{id} {
+      allow create: if validOrder();
+      allow read, update, delete: if isAdmin();
+    }
+    match /products/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
