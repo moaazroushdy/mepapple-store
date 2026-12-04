@@ -1,0 +1,4 @@
+# Private preview: keep Disallow until launch is cleared.
+# At launch change to: Allow: /  and add  Sitemap: https://YOUR-DOMAIN.example/sitemap.xml
+User-agent: *
+Disallow: /

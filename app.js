@@ -20,9 +20,9 @@ tag1:'MEPAPPLE,',tag2:'MADE IN EGYPT.',btn:'Order · 140 EGP',
 oh:'Order Mepapple',oc:'Cash on delivery only. 140 EGP per pack.',oq:'Quantity',of1:'Name',of2:'Mobile number',of3:'Governorate',of4:'Full address',ot:'Total (EGP)',os:'Confirm order',
 od1:'Order received',od2:'We will contact you to confirm. Pay on delivery.',
 e1:'Enter your name',e2:'Enter a valid mobile number',e3:'Enter your governorate',e4:'Enter your address',e5:'Could not send the order, please try again',lang:'ع'}};
-let lang=(localStorage.getItem('mp_lang')||'ar');
+let lang=(new URLSearchParams(location.search).get('lang')==='en'?'en':(localStorage.getItem('mp_lang')||'ar'));
 function applyLang(){
-  const d=T[lang]; document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  const d=T[lang]; document.title=lang==='ar'?'ميبابل Mepapple | مكمل غذائي ٣٠ كبسولة | ١٤٠ جنيه':'Mepapple | Dietary supplement, 30 capsules | 140 EGP'; document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr';
   $$('[data-i18n]').forEach(e=>{e.textContent=d[e.dataset.i18n]});
   $('#langBtn').textContent=d.lang; $('#tv').textContent=140*qty;
   if(window.__ready) layout(true);

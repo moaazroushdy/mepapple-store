@@ -81,3 +81,5 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px soli
 .btn.solid:hover{background:#a82524;color:#fff}
 #done{padding:30px 0}#done h3{font-size:22px;margin-bottom:8px}
 @media (prefers-reduced-motion:reduce){.mist,.ripple{animation:none}.in-w,.row,.tag,.btn,#drawer{transition:none}}
+
+.seo-text{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
