@@ -13,6 +13,8 @@ service cloud.firestore {
         && d.address is string && d.address.size() > 4 && d.address.size() < 300
         && d.governorate is string && d.governorate.size() < 60
         && d.qty is int && d.qty >= 1 && d.qty <= 500
+        && ((d.customerType=='retail') || (d.customerType in ['pharmacy','doctor'] && d.qty >= 10) || (d.customerType=='distributor' && d.qty >= 50))
+        && (d.customerType=='retail' || (d.businessName is string && d.businessName.size() > 1 && d.businessName.size() < 120))
         && d.product in ['Mepapple','Mepatendo'] && d.customerType in ['retail','pharmacy','doctor','distributor']
         && ((d.product=='Mepapple' && ((d.customerType=='retail'&&d.unitPrice==125)||(d.customerType=='pharmacy'&&d.unitPrice==100)||(d.customerType=='doctor'&&d.unitPrice==50)||(d.customerType=='distributor'&&d.unitPrice==42.5)))
         || (d.product=='Mepatendo' && ((d.customerType=='retail'&&d.unitPrice==330)||(d.customerType=='pharmacy'&&d.unitPrice==264)||(d.customerType=='doctor'&&d.unitPrice==132)||(d.customerType=='distributor'&&d.unitPrice==112.2))))
@@ -37,7 +39,8 @@ service cloud.firestore {
     match /returns/{id} {
       allow create: if request.resource.data.keys().hasOnly(['name','phone','orderId','reason','details','status','createdAt'])
         && request.resource.data.status == 'requested' && request.resource.data.createdAt == request.time
-        && request.resource.data.name is string && request.resource.data.phone is string;
+        && request.resource.data.name is string && request.resource.data.name.size() > 1 && request.resource.data.name.size() < 100
+        && request.resource.data.phone is string && request.resource.data.phone.size() >= 8 && request.resource.data.phone.size() < 20;
       allow read, update, delete: if isAdmin();
     }
     match /users/{uid} {
