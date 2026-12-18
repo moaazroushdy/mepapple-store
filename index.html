@@ -85,7 +85,23 @@
     </div>
   </section>
 
-  <section id="products" style="position:relative;z-index:5;background:#fff8f0;padding:48px 20px;text-align:center">
+  <section id="trust" style="position:relative;z-index:5;background:#173f35;color:#fff;padding:28px 20px;text-align:center">
+<h2 style="margin:0 0 8px;font-size:28px">ثقة تبنى بالتعاون الطبي</h2>
+<p style="margin:0 auto;max-width:760px;line-height:1.9">نتعاون حاليًا مع <b>20 طبيبًا</b> في متابعة وتوفير منتجاتنا للمرضى، ونعمل مع الصيدليات والموزعين في المحافظات. منتجات مسجلة، دفع عند الاستلام، ومتابعة للطلب حتى التسليم.</p>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px"><span>✓ 20 طبيبًا متعاونًا</span><span>✓ دفع عند الاستلام</span><span>✓ طلبات أفراد وجملة</span><span>✓ مرتجعات منظمة</span></div></section>
+<section id="commerce" style="position:relative;z-index:5;background:#fff;padding:42px 20px;text-align:center">
+<h2 style="font-size:30px;margin:0 0 10px">للأفراد والجملة</h2><p>اختر نوع حسابك عند الطلب وسيظهر سعرك تلقائيًا.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;max-width:1000px;margin:20px auto;text-align:right">
+<article style="border:1px solid #eee;border-radius:16px;padding:18px"><h3>عميل فرد B2C</h3><p>Mepapple 125 جنيه<br>Mepatendo 330 جنيه</p></article>
+<article style="border:1px solid #eee;border-radius:16px;padding:18px"><h3>صيدلية</h3><p>خصم 20% · حد أدنى 10 علب<br>100 / 264 جنيه</p></article>
+<article style="border:1px solid #eee;border-radius:16px;padding:18px"><h3>طبيب</h3><p>خصم 60% · حد أدنى 10 علب<br>50 / 132 جنيه</p></article>
+<article style="border:1px solid #eee;border-radius:16px;padding:18px"><h3>موزع</h3><p>خصم 66% · حد أدنى 50 علبة<br>42.50 / 112.20 جنيه</p></article></div>
+<p style="font-size:14px">الشحن يؤكد هاتفيًا قبل التنفيذ حسب المحافظة والكمية. أسعار الجملة للجهات التجارية والطبية بعد التحقق.</p></section>
+<section id="returns" style="position:relative;z-index:5;background:#fff8f0;padding:42px 20px">
+<div style="max-width:760px;margin:auto"><h2 style="text-align:center">الاستبدال والمرتجعات</h2>
+<p style="line-height:1.9">يمكن طلب إرجاع العبوة المغلقة خلال 14 يومًا من الاستلام إذا كانت بحالتها الأصلية، أو فورًا عند وجود عيب أو خطأ في الطلب. لا تُقبل العبوات المفتوحة إلا لعيب تصنيع. بعد مراجعة الطلب نتواصل لتحديد الاستلام ورد المبلغ بنفس وسيلة الدفع أو نقدًا حسب الحالة.</p>
+<form id="returnForm" style="display:grid;gap:10px"><input name="name" placeholder="الاسم" required><input name="phone" placeholder="الموبايل" required><input name="orderId" placeholder="رقم الطلب إن وجد"><select name="reason"><option>عيب في المنتج</option><option>خطأ في الطلب</option><option>عبوة مغلقة - تغيير رأي</option><option>تالف أثناء الشحن</option></select><textarea name="details" placeholder="تفاصيل إضافية"></textarea><button class="btn solid" type="submit">إرسال طلب مرتجع</button><p id="returnMsg" role="alert"></p></form></div></section>
+<section id="products" style="position:relative;z-index:5;background:#fff8f0;padding:48px 20px;text-align:center">
 <h2 style="font-size:32px;margin:0 0 8px">منتجاتنا · Our Products</h2>
 <p style="margin:0 0 24px">حرّك المنتج بإصبعك وشوفه 3D · Drag to view in 3D</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:900px;margin:auto">
@@ -119,13 +135,15 @@
     <p class="dnote" data-i18n="oc"></p>
     <div id="acct"></div>
     <form id="orderForm" novalidate>
-      <label><span>المنتج / Product</span><select id="productSel"><option value="125" data-name="Mepapple">Mepapple — 125 EGP</option><option value="330" data-name="Mepatendo">Mepatendo — 330 EGP</option></select></label><div class="qtyrow"><span data-i18n="oq"></span>
+      <label><span>نوع العميل</span><select id="customerType"><option value="retail">عميل فرد B2C</option><option value="pharmacy">صيدلية - جملة</option><option value="doctor">طبيب - جملة</option><option value="distributor">موزع - جملة</option></select></label>
+<label id="bizWrap" hidden><span>اسم الصيدلية / العيادة / الشركة</span><input name="businessName"></label>
+<label><span>المنتج / Product</span><select id="productSel"><option value="125" data-name="Mepapple">Mepapple — 125 EGP</option><option value="330" data-name="Mepatendo">Mepatendo — 330 EGP</option></select></label><div class="qtyrow"><span data-i18n="oq"></span>
         <div class="qty"><button type="button" id="qm" aria-label="-">−</button><output id="qv">1</output><button type="button" id="qp" aria-label="+">+</button></div></div>
       <label><span data-i18n="of1"></span><input name="name" autocomplete="name" required></label>
       <label><span data-i18n="of2"></span><input name="phone" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" required dir="ltr"></label>
       <label><span data-i18n="of3"></span><input name="governorate" required></label>
       <label><span data-i18n="of4"></span><textarea name="address" rows="2" required></textarea></label>
-      <div class="total"><span data-i18n="ot"></span><b id="tv">125</b></div>
+      <p id="priceNote" style="font-size:13px"></p><div class="total"><span data-i18n="ot"></span><b id="tv">125</b></div>
       <p class="err" id="err" role="alert"></p>
       <button type="submit" class="btn solid" id="sub" data-i18n="os"></button>
     </form>
