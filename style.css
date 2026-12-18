@@ -112,3 +112,5 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px soli
 
 label select{display:block;width:100%;margin-top:4px;min-height:44px;padding:10px 12px;border:1px solid rgba(42,33,24,.25);border-radius:10px;background:#fff;font:inherit;font-size:16px;color:var(--ink)}
 #returnForm input,#returnForm select,#returnForm textarea{min-height:44px;padding:10px 12px;border:1px solid rgba(42,33,24,.25);border-radius:10px;background:#fff;font:inherit;font-size:16px;color:var(--ink)}
+
+#nav.scrolled{background:rgba(250,244,236,.92);backdrop-filter:blur(8px);padding-bottom:12px;color:var(--ink)}
