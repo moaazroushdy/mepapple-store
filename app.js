@@ -226,7 +226,7 @@ const drawer=$('#drawer');
 let acctMounted=false;function openDrawer(){if(!acctMounted){acctMounted=true;import('./accounts.js').then(m=>m.mount({qty:()=>qty,lang:()=>lang})).catch(()=>{})}window.mpTrack&&mpTrack('begin_checkout',{currency:'EGP',value:price()*qty,items:[{item_name:pname(),price:price(),quantity:qty}]});drawerOpen=true;drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');setTimeout(()=>drawer.querySelector('input').focus({preventScroll:true}),400)}
 function closeDrawer(){drawerOpen=false;drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true')}
 $('#dClose').onclick=closeDrawer;
-function upQty(d){qty=Math.max(1,Math.min(10,qty+d));$('#qv').textContent=qty;$('#tv').textContent=price()*qty;if(acctMounted)import('./accounts.js').then(m=>m.render())}
+function upQty(d){qty=Math.max(1,Math.min(window.__customerType==='retail'||!window.__customerType?10:500,qty+d));$('#qv').textContent=qty;$('#tv').textContent=price()*qty;if(acctMounted)import('./accounts.js').then(m=>m.render())}
 $('#qm').onclick=()=>upQty(-1);$('#qp').onclick=()=>upQty(1);
 $('#orderForm').addEventListener('submit',async ev=>{ev.preventDefault();
   const f=ev.target,d=T[lang],err=$('#err'),v=n=>f.elements[n].value.trim();
@@ -238,7 +238,7 @@ $('#orderForm').addEventListener('submit',async ev=>{ev.preventDefault();
   err.textContent='';const b=$('#sub');b.disabled=true;
   try{
     const A=await import('./accounts.js');
-    await A.placeOrder({name:v('name'),phone,governorate:v('governorate'),address:v('address')},qty,lang);
+    await A.placeOrder({name:v('name'),phone,governorate:v('governorate'),address:v('address'),businessName:v('businessName')},qty,lang);
     window.mpTrack&&mpTrack('purchase',{currency:'EGP',value:price()*qty,transaction_id:'o'+Date.now(),items:[{item_name:pname(),price:price(),quantity:qty}]});
     f.hidden=true;$('#done').hidden=false;
   }catch(e){err.textContent=d.e5;b.disabled=false}
@@ -269,3 +269,15 @@ boot();
 
 $$('[data-product]').forEach(b=>b.addEventListener('click',()=>{window.__product={name:b.dataset.product,price:+b.dataset.price};const sel=$('#productSel');if(sel)sel.value=b.dataset.price;$('#tv').textContent=price()*qty;openDrawer()}));
 const _ps=$('#productSel');if(_ps)_ps.addEventListener('change',e=>{window.__product={name:e.target.selectedOptions[0].dataset.name,price:+e.target.value};$('#tv').textContent=price()*qty});
+
+// commerce pricing B2C/B2B + returns
+(function(){const rates={retail:1,pharmacy:.8,doctor:.4,distributor:.34},mins={retail:1,pharmacy:10,doctor:10,distributor:50},labels={retail:'سعر الجمهور',pharmacy:'سعر صيدلية بخصم 20%',doctor:'سعر طبيب بخصم 60%',distributor:'سعر موزع بخصم 66%'};
+window.__customerType='retail';
+function applyType(){const t=document.querySelector('#customerType')?.value||'retail';window.__customerType=t;const base=window.__product.name==='Mepatendo'?330:125;window.__product.price=Math.round(base*rates[t]*100)/100;document.querySelector('#bizWrap').hidden=t==='retail';const note=document.querySelector('#priceNote');if(note)note.textContent=labels[t]+' · حد أدنى '+mins[t]+' علبة · الشحن يؤكد هاتفيًا';document.querySelector('#tv').textContent=window.__product.price*qty}
+document.querySelector('#customerType')?.addEventListener('change',applyType);
+document.querySelector('#productSel')?.addEventListener('change',()=>setTimeout(applyType));
+document.querySelectorAll('[data-product]').forEach(b=>b.addEventListener('click',()=>setTimeout(applyType)));
+document.querySelector('#orderForm')?.addEventListener('submit',e=>{const t=window.__customerType;if(qty<mins[t]){e.preventDefault();e.stopImmediatePropagation();document.querySelector('#err').textContent='الحد الأدنى لهذا النوع '+mins[t]+' علبة';}},true);
+applyType();
+document.querySelector('#returnForm')?.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=document.querySelector('#returnMsg');m.textContent='جارٍ الإرسال...';try{const A=await import('./accounts.js');await A.placeReturn(Object.fromEntries(new FormData(f)));m.textContent='تم استلام طلب المرتجع، سنتواصل معك.';f.reset()}catch(x){m.textContent='تعذر إرسال الطلب، حاول مرة أخرى.'}});
+})();
