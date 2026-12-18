@@ -33,7 +33,7 @@ export async function saveProfile(d) {
 }
 export async function placeOrder(d, qty, lg) {
   const { fs, db } = await fb();
-  const o = { name: d.name, phone: d.phone, governorate: d.governorate, address: d.address, qty, product:(window.__product||{name:'Mepapple'}).name, unitPrice:(window.__product||{price:125}).price, total:(window.__product||{price:125}).price*qty, notes: 'Cash on delivery', status: 'new', lang: lg, createdAt: fs.serverTimestamp() };
+  const o = { name: d.name, phone: d.phone, governorate: d.governorate, address: d.address, qty, product:(window.__product||{name:'Mepapple'}).name, unitPrice:(window.__product||{price:125}).price, total:(window.__product||{price:125}).price*qty, notes: 'Cash on delivery; shipping confirmed by phone', status: 'new', lang: lg, customerType: window.__customerType||'retail', businessName: d.businessName||'', payment:'cod', source:'web', createdAt: fs.serverTimestamp() };
   if (user) o.uid = user.uid;
   const r = await fs.addDoc(fs.collection(db, 'orders'), o);
   if (user) { try { await saveProfile(d); } catch (e) {} }
@@ -112,3 +112,5 @@ export async function render() {
   };
   try { const h = await history(); $('#aHist').innerHTML = `<h4>${t.hist}</h4>` + (h.length ? '<ul class="acct-h">' + h.map(o => `<li><span>${o.createdAt ? new Date(o.createdAt.seconds * 1000).toLocaleDateString(lang() === 'ar' ? 'ar-EG' : 'en-GB') : ''}</span><span>${num(o.qty)} × ${num(o.unitPrice||125)} = ${num(o.total)} ${lang() === 'ar' ? 'جنيه' : 'EGP'}</span><em>${t.st[o.status] || o.status}</em></li>`).join('') + '</ul>' : `<p class="acct-n">${t.none}</p>`); } catch (e) {}
 }
+
+export async function placeReturn(d){const {fs,db}=await fb();return fs.addDoc(fs.collection(db,'returns'),{name:String(d.name||'').slice(0,100),phone:String(d.phone||'').slice(0,20),orderId:String(d.orderId||'').slice(0,80),reason:String(d.reason||'').slice(0,80),details:String(d.details||'').slice(0,500),status:'requested',createdAt:fs.serverTimestamp()})}
