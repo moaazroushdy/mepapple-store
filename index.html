@@ -85,7 +85,19 @@
     </div>
   </section>
 
-  <section id="trust" style="position:relative;z-index:5;background:#173f35;color:#fff;padding:28px 20px;text-align:center">
+  <section id="scene" class="scene" aria-label="Order">
+    <div class="frame" id="sceneFrame"><img class="plate" src="img/scene.jpg" alt="" draggable="false"></div>
+    <div class="cta" id="cta">
+      <h2 class="tag"><span data-i18n="tag1"></span><br><span data-i18n="tag2"></span></h2>
+      <a href="#" class="btn" data-order data-i18n="btn"></a>
+    </div>
+  </section>
+
+  <img id="dishBack" class="dish" src="img/dish-back.png" alt="" draggable="false">
+  <canvas id="jar" width="288" height="480" role="img" aria-label="Mepapple"></canvas>
+  <img id="dishFront" class="dish" src="img/dish-front.png" alt="" draggable="false">
+</div>
+<section id="trust" style="position:relative;z-index:5;background:#173f35;color:#fff;padding:28px 20px;text-align:center">
 <h2 style="margin:0 0 8px;font-size:28px">ثقة تبنى بالتعاون الطبي</h2>
 <p style="margin:0 auto;max-width:760px;line-height:1.9">نتعاون حاليًا مع <b>20 طبيبًا</b> في متابعة وتوفير منتجاتنا للمرضى، ونعمل مع الصيدليات والموزعين في المحافظات. منتجات مسجلة، دفع عند الاستلام، ومتابعة للطلب حتى التسليم.</p>
 <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px"><span>✓ 20 طبيبًا متعاونًا</span><span>✓ دفع عند الاستلام</span><span>✓ طلبات أفراد وجملة</span><span>✓ مرتجعات منظمة</span></div></section>
@@ -115,18 +127,6 @@
 <button class="btn solid" data-product="Mepatendo" data-price="330" style="margin-top:12px">اطلب ميباتندو</button></article>
 </div><p style="font-size:13px;opacity:.75">مكملات غذائية، ليست أدوية ولا تغني عن استشارة الطبيب. الدفع عند الاستلام.</p></section>
 <script type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
-<section id="scene" class="scene" aria-label="Order">
-    <div class="frame" id="sceneFrame"><img class="plate" src="img/scene.jpg" alt="" draggable="false"></div>
-    <div class="cta" id="cta">
-      <h2 class="tag"><span data-i18n="tag1"></span><br><span data-i18n="tag2"></span></h2>
-      <a href="#" class="btn" data-order data-i18n="btn"></a>
-    </div>
-  </section>
-
-  <img id="dishBack" class="dish" src="img/dish-back.png" alt="" draggable="false">
-  <canvas id="jar" width="288" height="480" role="img" aria-label="Mepapple"></canvas>
-  <img id="dishFront" class="dish" src="img/dish-front.png" alt="" draggable="false">
-</div>
 
 <aside id="drawer" aria-hidden="true">
   <div class="dwrap">
