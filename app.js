@@ -193,14 +193,14 @@ function frame(now){
 // ---------- input
 let lockUntil=0,lastT=0,lastA=0,acc=0,drawerOpen=false;
 function step(d){const now=performance.now();if(now<lockUntil||drawerOpen)return;const n=Math.max(0,Math.min(3,state+d));if(n===state)return;lockUntil=now+1000;go(n)}
-addEventListener('wheel',e=>{e.preventDefault();if(drawerOpen)return;const now=performance.now();
+addEventListener('wheel',e=>{if(drawerOpen||scrollY>innerHeight*.6||e.target.closest('#trust,#commerce,#returns,#products'))return;e.preventDefault();const now=performance.now();
   const d=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?vh:1),a=Math.abs(d);
   if(now-lastT>160||a>lastA*1.6+4)acc=0;lastT=now;lastA=a;
   if(now<lockUntil)return;acc+=d;if(Math.abs(acc)>24){step(Math.sign(acc));acc=0}},{passive:false});
 let ty=null,tdone=false;
 let tx=null,horiz=null,lastX=0,lastTT=0;
 addEventListener('touchstart',e=>{if(e.target.closest('#drawer'))return;ty=e.touches[0].clientY;tx=lastX=e.touches[0].clientX;lastTT=performance.now();tdone=false;horiz=null;rotVel=0},{passive:true});
-addEventListener('touchmove',e=>{if(e.target.closest('#drawer'))return;e.preventDefault();if(ty===null||tdone&&horiz!==true)return;const X=e.touches[0].clientX,dy=ty-e.touches[0].clientY,dxT=X-tx;
+addEventListener('touchmove',e=>{if(e.target.closest('#drawer,#trust,#commerce,#returns,#products')||scrollY>innerHeight*.6)return;e.preventDefault();if(ty===null||tdone&&horiz!==true)return;const X=e.touches[0].clientX,dy=ty-e.touches[0].clientY,dxT=X-tx;
   if(horiz===null&&(Math.abs(dxT)>10||Math.abs(dy)>10))horiz=Math.abs(dxT)>Math.abs(dy)*1.2;
   if(horiz){dragging=true;const nn=performance.now(),d=(X-lastX)*.014;rotUser+=d;rotVel=d/Math.max(.008,(nn-lastTT)/1000);lastX=X;lastTT=nn;return}
   if(Math.abs(dy)>40){tdone=true;step(Math.sign(dy))}},{passive:false});
@@ -212,7 +212,7 @@ addEventListener('mouseup',()=>{md=false;dragging=false;rotVel=Math.max(-8,Math.
 let tiltAsked=false;
 function onTilt(e){if(e.gamma==null)return;tiltT=Math.max(-35,Math.min(35,e.gamma))/35*.8}
 function askTilt(){if(tiltAsked)return;tiltAsked=true;try{const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission==='function'){D.requestPermission().then(r=>{if(r==='granted')addEventListener('deviceorientation',onTilt)}).catch(()=>{})}else if(D)addEventListener('deviceorientation',onTilt)}catch(_){}}
-addEventListener('keydown',e=>{if(drawerOpen){if(e.key==='Escape')closeDrawer();return}
+addEventListener('keydown',e=>{if(scrollY>innerHeight*.6&&!drawerOpen)return;if(drawerOpen){if(e.key==='Escape')closeDrawer();return}
   const k=e.key;if(k==='ArrowDown'||k==='PageDown'||k===' '){e.preventDefault();step(1)}
   else if(k==='ArrowUp'||k==='PageUp'){e.preventDefault();step(-1)}
   else if(k==='Home'){e.preventDefault();lockUntil=performance.now()+1000;go(0)}
@@ -262,22 +262,22 @@ async function boot(){
   if(!reduce)ch.intro.snap(.276);
   requestAnimationFrame(()=>{document.documentElement.classList.remove('intro');if(!reduce)ch.intro.to(0,1600,EI);requestAnimationFrame(frame)});
 }
-window.mepapple={go,get state(){return state}};
+window.mepapple={go,get state(){return state}};window.__openDrawer=openDrawer;window.__qty=()=>qty;
 window.hiven=window.mepapple;
 boot();
 })();
 
-$$('[data-product]').forEach(b=>b.addEventListener('click',()=>{window.__product={name:b.dataset.product,price:+b.dataset.price};const sel=$('#productSel');if(sel)sel.value=b.dataset.price;$('#tv').textContent=price()*qty;openDrawer()}));
-const _ps=$('#productSel');if(_ps)_ps.addEventListener('change',e=>{window.__product={name:e.target.selectedOptions[0].dataset.name,price:+e.target.value};$('#tv').textContent=price()*qty});
+document.querySelectorAll('[data-product]').forEach(b=>b.addEventListener('click',()=>{window.__product={name:b.dataset.product,price:+b.dataset.price};const sel=document.querySelector('#productSel');if(sel)sel.value=b.dataset.price;document.querySelector('#tv').textContent=window.__product.price*(window.__qty?window.__qty():1);window.__openDrawer&&window.__openDrawer()}));
+const _ps=document.querySelector('#productSel');if(_ps)_ps.addEventListener('change',e=>{window.__product={name:e.target.selectedOptions[0].dataset.name,price:+e.target.value};document.querySelector('#tv').textContent=window.__product.price*(window.__qty?window.__qty():1)});
 
 // commerce pricing B2C/B2B + returns
 (function(){const rates={retail:1,pharmacy:.8,doctor:.4,distributor:.34},mins={retail:1,pharmacy:10,doctor:10,distributor:50},labels={retail:'سعر الجمهور',pharmacy:'سعر صيدلية بخصم 20%',doctor:'سعر طبيب بخصم 60%',distributor:'سعر موزع بخصم 66%'};
 window.__customerType='retail';
-function applyType(){const t=document.querySelector('#customerType')?.value||'retail';window.__customerType=t;const base=window.__product.name==='Mepatendo'?330:125;window.__product.price=Math.round(base*rates[t]*100)/100;document.querySelector('#bizWrap').hidden=t==='retail';const note=document.querySelector('#priceNote');if(note)note.textContent=labels[t]+' · حد أدنى '+mins[t]+' علبة · الشحن يؤكد هاتفيًا';document.querySelector('#tv').textContent=window.__product.price*qty}
+function applyType(){const t=document.querySelector('#customerType')?.value||'retail';window.__customerType=t;const base=window.__product.name==='Mepatendo'?330:125;window.__product.price=Math.round(base*rates[t]*100)/100;document.querySelector('#bizWrap').hidden=t==='retail';const note=document.querySelector('#priceNote');if(note)note.textContent=labels[t]+' · حد أدنى '+mins[t]+' علبة · الشحن يؤكد هاتفيًا';document.querySelector('#tv').textContent=window.__product.price*(window.__qty?window.__qty():1)}
 document.querySelector('#customerType')?.addEventListener('change',applyType);
 document.querySelector('#productSel')?.addEventListener('change',()=>setTimeout(applyType));
 document.querySelectorAll('[data-product]').forEach(b=>b.addEventListener('click',()=>setTimeout(applyType)));
-document.querySelector('#orderForm')?.addEventListener('submit',e=>{const t=window.__customerType;if(qty<mins[t]){e.preventDefault();e.stopImmediatePropagation();document.querySelector('#err').textContent='الحد الأدنى لهذا النوع '+mins[t]+' علبة';}},true);
+document.querySelector('#orderForm')?.addEventListener('submit',e=>{const t=window.__customerType,q=window.__qty?window.__qty():1;if(q<mins[t]){e.preventDefault();e.stopImmediatePropagation();document.querySelector('#err').textContent='الحد الأدنى لهذا النوع '+mins[t]+' علبة';return}if(t!=='retail'&&!e.target.elements.businessName.value.trim()){e.preventDefault();e.stopImmediatePropagation();document.querySelector('#err').textContent='اكتب اسم الصيدلية / العيادة / الشركة';}},true);
 applyType();
 document.querySelector('#returnForm')?.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=document.querySelector('#returnMsg');m.textContent='جارٍ الإرسال...';try{const A=await import('./accounts.js');await A.placeReturn(Object.fromEntries(new FormData(f)));m.textContent='تم استلام طلب المرتجع، سنتواصل معك.';f.reset()}catch(x){m.textContent='تعذر إرسال الطلب، حاول مرة أخرى.'}});
 })();
