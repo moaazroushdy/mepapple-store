@@ -33,7 +33,7 @@ export async function saveProfile(d) {
 }
 export async function placeOrder(d, qty, lg) {
   const { fs, db } = await fb();
-  const o = { name: d.name, phone: d.phone, governorate: d.governorate, address: d.address, qty, unitPrice: 140, total: 140 * qty, notes: 'Cash on delivery', status: 'new', lang: lg, createdAt: fs.serverTimestamp() };
+  const o = { name: d.name, phone: d.phone, governorate: d.governorate, address: d.address, qty, product:(window.__product||{name:'Mepapple'}).name, unitPrice:(window.__product||{price:125}).price, total:(window.__product||{price:125}).price*qty, notes: 'Cash on delivery', status: 'new', lang: lg, createdAt: fs.serverTimestamp() };
   if (user) o.uid = user.uid;
   const r = await fs.addDoc(fs.collection(db, 'orders'), o);
   if (user) { try { await saveProfile(d); } catch (e) {} }
@@ -80,7 +80,7 @@ export async function render() {
   }
   const ok = profile && profile.name && profile.phone && profile.address;
   box.innerHTML = `<div class="acct-in"><span>${t.as} <b dir="ltr">${esc(user.email)}</b></span><button type="button" class="acct-lo" id="aOut">${t.out}</button></div>
-    ${ok ? `<button type="button" class="btn solid" id="aOne">${t.one} · ${num(140 * qtyGet())} ${lang() === 'ar' ? 'جنيه' : 'EGP'}</button><p class="acct-n">${t.oneS}<br>${esc(profile.name)} · ${esc(profile.governorate || '')} · ${esc(profile.address)}</p>` : `<p class="acct-n">${t.need}</p>`}
+    ${ok ? `<button type="button" class="btn solid" id="aOne">${t.one} · ${num((window.__product||{price:125}).price*qtyGet())} ${lang() === 'ar' ? 'جنيه' : 'EGP'}</button><p class="acct-n">${t.oneS}<br>${esc(profile.name)} · ${esc(profile.governorate || '')} · ${esc(profile.address)}</p>` : `<p class="acct-n">${t.need}</p>`}
     <p class="alert" id="aErr"></p><div id="aDelBox"></div><div id="aHist"></div>`;
   $('#aOut').onclick = async () => { const { au, auth } = await fb(); await au.signOut(auth); };
   const delBtn = () => `<button type="button" class="acct-del" id="aDel">${t.del}</button>`;
@@ -107,8 +107,8 @@ export async function render() {
   const one = $('#aOne');
   if (one) one.onclick = async () => {
     one.disabled = true; $('#aErr').textContent = '';
-    try { await placeOrder(profile, qtyGet(), lang()); window.mpTrack && mpTrack('purchase', { currency: 'EGP', value: 140 * qtyGet(), transaction_id: 'o' + Date.now() }); const f = $('#orderForm'); f.hidden = true; $('#done').hidden = false; $('#acct').hidden = true; }
+    try { await placeOrder(profile, qtyGet(), lang()); window.mpTrack && mpTrack('purchase', { currency: 'EGP', value: (window.__product||{price:125}).price*qtyGet(), transaction_id: 'o' + Date.now() }); const f = $('#orderForm'); f.hidden = true; $('#done').hidden = false; $('#acct').hidden = true; }
     catch (e) { $('#aErr').textContent = t.x; one.disabled = false; }
   };
-  try { const h = await history(); $('#aHist').innerHTML = `<h4>${t.hist}</h4>` + (h.length ? '<ul class="acct-h">' + h.map(o => `<li><span>${o.createdAt ? new Date(o.createdAt.seconds * 1000).toLocaleDateString(lang() === 'ar' ? 'ar-EG' : 'en-GB') : ''}</span><span>${num(o.qty)} × ${num(140)} = ${num(o.total)} ${lang() === 'ar' ? 'جنيه' : 'EGP'}</span><em>${t.st[o.status] || o.status}</em></li>`).join('') + '</ul>' : `<p class="acct-n">${t.none}</p>`); } catch (e) {}
+  try { const h = await history(); $('#aHist').innerHTML = `<h4>${t.hist}</h4>` + (h.length ? '<ul class="acct-h">' + h.map(o => `<li><span>${o.createdAt ? new Date(o.createdAt.seconds * 1000).toLocaleDateString(lang() === 'ar' ? 'ar-EG' : 'en-GB') : ''}</span><span>${num(o.qty)} × ${num(o.unitPrice||125)} = ${num(o.total)} ${lang() === 'ar' ? 'جنيه' : 'EGP'}</span><em>${t.st[o.status] || o.status}</em></li>`).join('') + '</ul>' : `<p class="acct-n">${t.none}</p>`); } catch (e) {}
 }

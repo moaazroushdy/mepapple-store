@@ -1,6 +1,6 @@
 # Mepapple storefront
 
-Single-page, Arabic-first (RTL) storefront for Mepapple (140 EGP, cash on delivery only), with an English toggle.
+Single-page, Arabic-first (RTL) storefront for Mepapple (125 EGP, cash on delivery only), with an English toggle.
 Four scroll scenes, a 3D bottle (three.js, TRELLIS shape + real label photos), and an order drawer that writes to Firestore.
 
 ## Files
@@ -25,3 +25,6 @@ Four scroll scenes, a 3D bottle (three.js, TRELLIS shape + real label photos), a
 Any static host works too (Netlify, Cloudflare Pages, Surge). At launch run `./launch.sh your-domain.com`; it sets the real domain everywhere and removes the `noindex` meta. Do not remove `noindex` before the owner approves going public.
 
 See HANDOVER.md for security, known gaps and what is not production-ready.
+
+
+Products (2026-12-18): Mepapple 125 EGP, Mepatendo 330 EGP. Both shown with interactive 3D GLB models (`img/mepapple.glb`, `img/mepatendo.glb`); order drawer product selector sets unit price/total.

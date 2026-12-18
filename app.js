@@ -1,14 +1,15 @@
 (function(){
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+window.__product={name:'Mepapple',price:125};const price=()=>window.__product.price;const pname=()=>window.__product.name;
 const T={
 ar:{nav0:'الرئيسية',nav1:'المنتج',nav2:'التفاصيل',nav3:'اطلب الآن',
 c1n:'مكمل غذائي',c1s:'ميبابل',c2n:'٣٠ كبسولة',c2s:'جيلاتينية صلبة',c3n:'صنع في مصر',c3s:'تصنيع Med Care',c4n:'الاستخدام اليومي',c4s:'كبسولة مع وجبة',c5n:'تسجيل NFSA',c5s:'رقم 4252/2022',
 b1h:'كريات الدم الحمراء والهيموجلوبين',b1p:'يساهم في التكوين الطبيعي لكريات الدم الحمراء والهيموجلوبين.',
 b2h:'كبسولة واحدة يوميًا',b2p:'للبالغين: كبسولة واحدة يوميًا، ويفضل مع وجبة.',
 b3h:'التخزين',b3p:'يحفظ بعيدًا عن متناول الأطفال، وفي مكان جاف لا تزيد حرارته عن ٣٠°م.',
-tag1:'ميبابل،',tag2:'صنع في مصر',btn:'اطلب الآن · ١٤٠ جنيه',
-oh:'اطلب ميبابل',oc:'الدفع نقدًا عند الاستلام فقط. السعر ١٤٠ جنيه للعبوة.',oq:'الكمية',of1:'الاسم',of2:'رقم الموبايل',of3:'المحافظة',of4:'العنوان بالتفصيل',ot:'الإجمالي (جنيه)',os:'تأكيد الطلب',
+tag1:'ميبابل،',tag2:'صنع في مصر',btn:'اطلب الآن · ١٢٥ جنيه',
+oh:'اطلب ميبابل',oc:'الدفع نقدًا عند الاستلام فقط. السعر ١٢٥ جنيه للعبوة.',oq:'الكمية',of1:'الاسم',of2:'رقم الموبايل',of3:'المحافظة',of4:'العنوان بالتفصيل',ot:'الإجمالي (جنيه)',os:'تأكيد الطلب',
 od1:'تم استلام طلبك',od2:'سنتواصل معك لتأكيد الطلب. الدفع عند الاستلام.',
 e1:'اكتب الاسم',e2:'رقم الموبايل غير صحيح',e3:'اكتب المحافظة',e4:'اكتب العنوان',e5:'تعذر إرسال الطلب، حاول مرة أخرى',lang:'EN',pp:'سياسة الخصوصية',tp:'الشروط والأحكام'},
 en:{nav0:'Home',nav1:'Product',nav2:'Details',nav3:'Order',
@@ -16,16 +17,16 @@ c1n:'Dietary supplement',c1s:'Mepapple',c2n:'30 capsules',c2s:'Hard gelatin',c3n
 b1h:'Red blood cells & haemoglobin',b1p:'Contributes to normal formation of red blood cells and haemoglobin.',
 b2h:'One capsule daily',b2p:'For adults: one capsule daily, preferably with a meal.',
 b3h:'Storage',b3p:'Keep out of reach of children. Store in a dry place, not above 30 °C.',
-tag1:'MEPAPPLE,',tag2:'MADE IN EGYPT.',btn:'Order · 140 EGP',
-oh:'Order Mepapple',oc:'Cash on delivery only. 140 EGP per pack.',oq:'Quantity',of1:'Name',of2:'Mobile number',of3:'Governorate',of4:'Full address',ot:'Total (EGP)',os:'Confirm order',
+tag1:'MEPAPPLE,',tag2:'MADE IN EGYPT.',btn:'Order · 125 EGP',
+oh:'Order Mepapple',oc:'Cash on delivery only. 125 EGP per pack.',oq:'Quantity',of1:'Name',of2:'Mobile number',of3:'Governorate',of4:'Full address',ot:'Total (EGP)',os:'Confirm order',
 od1:'Order received',od2:'We will contact you to confirm. Pay on delivery.',
 e1:'Enter your name',e2:'Enter a valid mobile number',e3:'Enter your governorate',e4:'Enter your address',e5:'Could not send the order, please try again',lang:'ع',pp:'Privacy policy',tp:'Terms'}};
 let lang=(new URLSearchParams(location.search).get('lang')==='en'?'en':(localStorage.getItem('mp_lang')||'ar'));
 function applyLang(){
-  const d=T[lang]; document.title=lang==='ar'?'ميبابل Mepapple | مكمل غذائي ٣٠ كبسولة | ١٤٠ جنيه':'Mepapple | Dietary supplement, 30 capsules | 140 EGP'; document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  const d=T[lang]; document.title=lang==='ar'?'ميبابل Mepapple | مكمل غذائي ٣٠ كبسولة | ١٢٥ جنيه':'Mepapple | Dietary supplement, 30 capsules | 125 EGP'; document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr';
   $$('[data-i18n]').forEach(e=>{e.textContent=d[e.dataset.i18n]});
   $$('.legal a').forEach(a=>{const u=new URL(a.getAttribute('href'),location.href);if(lang==='en')u.searchParams.set('lang','en');else u.searchParams.delete('lang');a.href=u.pathname.split('/').pop()+u.search});
-  $('#langBtn').textContent=d.lang; $('#tv').textContent=140*qty;
+  $('#langBtn').textContent=d.lang; $('#tv').textContent=price()*qty;
   if(window.__ready) layout(true);
 }
 // ---------- easing / channels
@@ -222,10 +223,10 @@ $('#langBtn').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';localStor
 addEventListener('resize',()=>layout(true));
 // ---------- drawer / order
 const drawer=$('#drawer');
-let acctMounted=false;function openDrawer(){if(!acctMounted){acctMounted=true;import('./accounts.js').then(m=>m.mount({qty:()=>qty,lang:()=>lang})).catch(()=>{})}window.mpTrack&&mpTrack('begin_checkout',{currency:'EGP',value:140*qty,items:[{item_name:'Mepapple',price:140,quantity:qty}]});drawerOpen=true;drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');setTimeout(()=>drawer.querySelector('input').focus({preventScroll:true}),400)}
+let acctMounted=false;function openDrawer(){if(!acctMounted){acctMounted=true;import('./accounts.js').then(m=>m.mount({qty:()=>qty,lang:()=>lang})).catch(()=>{})}window.mpTrack&&mpTrack('begin_checkout',{currency:'EGP',value:price()*qty,items:[{item_name:pname(),price:price(),quantity:qty}]});drawerOpen=true;drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');setTimeout(()=>drawer.querySelector('input').focus({preventScroll:true}),400)}
 function closeDrawer(){drawerOpen=false;drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true')}
 $('#dClose').onclick=closeDrawer;
-function upQty(d){qty=Math.max(1,Math.min(10,qty+d));$('#qv').textContent=qty;$('#tv').textContent=140*qty;if(acctMounted)import('./accounts.js').then(m=>m.render())}
+function upQty(d){qty=Math.max(1,Math.min(10,qty+d));$('#qv').textContent=qty;$('#tv').textContent=price()*qty;if(acctMounted)import('./accounts.js').then(m=>m.render())}
 $('#qm').onclick=()=>upQty(-1);$('#qp').onclick=()=>upQty(1);
 $('#orderForm').addEventListener('submit',async ev=>{ev.preventDefault();
   const f=ev.target,d=T[lang],err=$('#err'),v=n=>f.elements[n].value.trim();
@@ -238,7 +239,7 @@ $('#orderForm').addEventListener('submit',async ev=>{ev.preventDefault();
   try{
     const A=await import('./accounts.js');
     await A.placeOrder({name:v('name'),phone,governorate:v('governorate'),address:v('address')},qty,lang);
-    window.mpTrack&&mpTrack('purchase',{currency:'EGP',value:140*qty,transaction_id:'o'+Date.now(),items:[{item_name:'Mepapple',price:140,quantity:qty}]});
+    window.mpTrack&&mpTrack('purchase',{currency:'EGP',value:price()*qty,transaction_id:'o'+Date.now(),items:[{item_name:pname(),price:price(),quantity:qty}]});
     f.hidden=true;$('#done').hidden=false;
   }catch(e){err.textContent=d.e5;b.disabled=false}
 });
@@ -265,3 +266,6 @@ window.mepapple={go,get state(){return state}};
 window.hiven=window.mepapple;
 boot();
 })();
+
+$$('[data-product]').forEach(b=>b.addEventListener('click',()=>{window.__product={name:b.dataset.product,price:+b.dataset.price};const sel=$('#productSel');if(sel)sel.value=b.dataset.price;$('#tv').textContent=price()*qty;openDrawer()}));
+const _ps=$('#productSel');if(_ps)_ps.addEventListener('change',e=>{window.__product={name:e.target.selectedOptions[0].dataset.name,price:+e.target.value};$('#tv').textContent=price()*qty});
