@@ -28,3 +28,20 @@ See HANDOVER.md for security, known gaps and what is not production-ready.
 
 
 Products (2026-12-18): Mepapple 125 EGP, Mepatendo 330 EGP. Both shown with interactive 3D GLB models (`img/mepapple.glb`, `img/mepatendo.glb`); order drawer product selector sets unit price/total.
+
+<!-- bounded-hill-climbing:v1 -->
+## Bounded Hill Climbing — every stage + final whole
+
+Core: [skills/bounded-hill-climbing/SKILL.md](skills/bounded-hill-climbing/SKILL.md). This repo uses bounded
+candidate tournaments at every meaningful stage and again on the final whole:
+diverse candidates → frozen objective + hard gates → cheap screening → diverse
+beam/Pareto → one-lever refinement → keep only measured improvement above noise →
+ledger → final-whole climb. Micro budget = 3 candidates/beam 2/1+1 rounds.
+Standard = 5–8 screened to beam 3, max 2 refinement rounds/stage + max 3 final
+rounds. Deep only by explicit owner order. Stop on target, 2 no-keep rounds,
+marginal gain/noise, evaluator disagreement, or cap — never very long loops.
+
+- **Domain:** store
+- **Stage map:** offer/hero → product visual/trust → order drawer friction → returns/SEO → final real order-path whole
+- **Every existing skill** carries a skill-specific Bounded Hill-Climb Contract.
+- **Ledger:** `docs/hill-climb-ledger.md`.
